@@ -10,7 +10,7 @@ function muatDasbor() {
     const urlTambahan = bulanDipilih ? `?bulan=${bulanDipilih}` : '';
 
     // 1. Ambil Data Ringkasan
-    fetch(`http://127.0.0.1:5000/api/dasbor/ringkasan${urlTambahan}`)
+    fetch(`https://Etherveil.pythonanywhere.com/api/dasbor/ringkasan${urlTambahan}`)
         .then(response => response.json())
         .then(data => {
             angkaOmzet.innerText = 'Rp ' + data.total_omzet.toLocaleString('id-ID');
@@ -19,7 +19,7 @@ function muatDasbor() {
         .catch(error => console.error('Error:', error));
 
     // 2. Ambil Data Grafik
-    fetch(`http://127.0.0.1:5000/api/dasbor/terlaris${urlTambahan}`)
+    fetch(`https://Etherveil.pythonanywhere.com/api/dasbor/terlaris${urlTambahan}`)
         .then(response => response.json())
         .then(data => {
             const namaMenu = data.map(item => item.nama);

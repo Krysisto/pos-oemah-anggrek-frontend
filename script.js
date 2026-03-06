@@ -55,7 +55,7 @@ function renderMeja() {
 // 2. FETCH & TAMPILKAN MENU
 // ==========================================
 function fetchMenu() {
-    fetch('http://127.0.0.1:5000/api/menu')
+    fetch('https://Etherveil.pythonanywhere.com/api/menu')
         .then(response => response.json())
         .then(menus => {
             menus.sort((a, b) => a.nama_menu.localeCompare(b.nama_menu));
@@ -198,7 +198,7 @@ document.getElementById('btn-lunas').addEventListener('click', () => {
         nomor_meja: mejaAktif 
     };
 
-    fetch('http://127.0.0.1:5000/api/bayar', {
+    fetch('https://Etherveil.pythonanywhere.com/api/bayar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(dataKirim)

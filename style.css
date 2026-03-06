@@ -1,0 +1,68 @@
+:root {
+    --biru-tua: #7a9ebf;
+    --biru-muda: #a5c8d9;
+    --pasir-terang: #eedcc5;
+    --pasir-gelap: #ccbea8;
+    --teks: #333333;
+}
+
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--pasir-terang); color: var(--teks); }
+
+header { background-color: var(--biru-tua); color: white; padding: 15px 20px; text-align: center; }
+header h1 { margin: 0; }
+header p { margin: 5px 0 0 0; font-size: 0.9em; color: var(--pasir-terang); }
+
+/* --- NAVIGASI MEJA --- */
+.table-section { background: white; padding: 15px 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.table-grid { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; }
+.table-grid::-webkit-scrollbar { height: 8px; }
+.table-grid::-webkit-scrollbar-thumb { background: var(--biru-muda); border-radius: 4px; }
+.btn-meja { padding: 10px 15px; border: 2px solid var(--biru-muda); background: white; border-radius: 5px; cursor: pointer; font-weight: bold; min-width: 60px; text-align: center; transition: 0.2s; }
+.btn-meja.active { background: var(--biru-tua); color: white; border-color: var(--biru-tua); }
+.btn-meja.terisi { background: #f39c12; color: white; border-color: #f39c12; }
+.btn-meja.terisi.active { background: #e67e22; border-color: #e67e22; }
+
+/* --- LAYOUT UTAMA --- */
+.main-container { display: flex; padding: 20px; gap: 20px; height: calc(100vh - 190px); }
+
+/* PANEL KIRI (Menu) */
+.menu-section { flex: 7; background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow-y: auto; }
+.category-filters { display: flex; gap: 10px; margin-bottom: 20px; }
+.filter-btn { padding: 8px 16px; border: 2px solid var(--biru-tua); background-color: transparent; color: var(--biru-tua); border-radius: 20px; cursor: pointer; font-weight: bold; transition: all 0.3s ease; }
+.filter-btn:hover, .filter-btn.active { background-color: var(--biru-tua); color: white; }
+
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
+.menu-card { background-color: var(--biru-muda); padding: 20px 10px; border-radius: 8px; text-align: center; cursor: pointer; transition: transform 0.2s, background-color 0.2s; border: 2px solid transparent; }
+.menu-card:hover { transform: translateY(-3px); border-color: var(--biru-tua); background-color: white; }
+.menu-card h4 { margin: 0 0 10px 0; font-size: 1.1em; color: #1a1a1a; }
+.menu-card p { margin: 0; font-weight: bold; color: var(--biru-tua); }
+
+/* PANEL KANAN (Keranjang) */
+.cart-section { flex: 3; background-color: var(--pasir-gelap); padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+#cart-list { list-style-type: none; padding: 0; flex-grow: 1; overflow-y: auto; }
+#cart-list li { background-color: white; margin-bottom: 10px; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9em; }
+.cart-summary { margin-top: 20px; border-top: 2px solid var(--biru-tua); padding-top: 15px; }
+#btn-bayar { width: 100%; padding: 15px; background-color: var(--biru-tua); color: white; border: none; border-radius: 5px; font-size: 1.2em; font-weight: bold; cursor: pointer; transition: background-color 0.2s; }
+#btn-bayar:hover { background-color: #5a7d9f; }
+
+/* --- MODAL PEMBAYARAN --- */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px; border-radius: 10px; width: 400px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.metode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.metode-btn { padding: 10px; border: 2px solid var(--biru-tua); background: white; color: var(--biru-tua); border-radius: 5px; cursor: pointer; font-weight: bold; }
+.metode-btn.active { background: var(--biru-tua); color: white; }
+.modal-actions { display: flex; gap: 10px; margin-top: 25px; }
+.modal-actions button { flex: 1; padding: 12px; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+
+/* --- CSS KHUSUS PRINTER THERMAL --- */
+@media print {
+    body * { visibility: hidden; }
+    #area-struk, #area-struk * { visibility: visible; }
+    #area-struk { position: absolute; left: 0; top: 0; width: 58mm; padding: 0; margin: 0; font-family: 'Courier New', Courier, monospace; font-size: 12px; color: black; }
+    .struk-header { text-align: center; margin-bottom: 10px; }
+    .struk-header h2 { margin: 0; font-size: 16px; font-weight: bold; }
+    .struk-header p { margin: 2px 0; font-size: 10px; }
+    .struk-garis { border-top: 1px dashed black; margin: 5px 0; }
+    .struk-item { display: flex; justify-content: space-between; margin-bottom: 3px; }
+    .struk-footer { text-align: center; margin-top: 10px; font-size: 10px; }
+}
